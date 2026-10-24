@@ -14,27 +14,48 @@
 </head>
 <body>
 <h1>RB Ticker &mdash; Privacy Policy</h1>
-<p class="updated">Last updated: March 8, 2026</p>
+<p class="updated">Last updated: October 24, 2026</p>
 
 <h2>Overview</h2>
-<p>RB Ticker is a stock price viewer with iOS home screen widgets. Your privacy is important to us. This policy explains what data the app accesses and how it is handled.</p>
+<p>RB Ticker is a US stock watchlist, portfolio, widget, and theme tracking app. Your privacy is important to us. This policy explains what data the app accesses and how it is handled.</p>
 
 <h2>Data Collection</h2>
-<p>RB Ticker does <strong>not</strong> collect, store, or transmit any personal data to external servers. We do not use analytics, crash reporting, advertising frameworks, or any third-party tracking services.</p>
+<p>RB Ticker does not sell personal data. The current app uses market-data services, optional Apple iCloud features, and Google advertising services as described below. Information processed only on your device is not sent to the developer. Data that you choose to publish through public portfolio sharing is accessible to other users and the developer through Apple's CloudKit Public Database.</p>
+<p>The app uses Google AdMob to display banner ads and Google User Messaging Platform to manage consent where required. Advertising requests are not started until the consent system says ads may be requested. The app disables the advertising SDK's publisher first-party identifier and publisher personalization. Google may process IP addresses (including an approximate location derived from them), device identifiers, ad impressions and interactions, app interactions, crash reports, performance information, and other diagnostics for advertising, measurement, service reliability, and fraud prevention. This does not grant the app permission to access your precise location, contacts, or photos. See <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://developers.google.com/admob/ios/privacy/data-disclosure">Google's SDK data disclosure</a>.</p>
 
 <h2>Network Requests</h2>
-<p>The app makes network requests solely to fetch stock price data from public financial data APIs. The only information sent in these requests is the list of ticker symbols you have added to your watchlist (e.g., AAPL, TSLA). No personal information, device identifiers, or usage data is included in these requests.</p>
+<p>Versions 7.2 and 8.0 fetch market information directly from external financial-data and exchange-rate services. Requests include the ticker symbols, search queries, or chart parameters needed to return prices, charts, company information, earnings information, theme analytics, and exchange rates. Network services also receive ordinary connection information, such as the IP address and request headers. Share counts, purchase prices, transaction history, cash balances, and private notes are not included in ordinary market-data requests. Advertising requests are separate and are handled as described above.</p>
+<p>Older versions 7.0 and 7.1 used an RB Ticker security gateway with Apple's App Attest. That route processed an app-instance cryptographic key, hashes of that key and the network address, app/build version, assertion counter, request route, and limited security-event records for authentication and abuse prevention, not advertising. Expired challenges were removed automatically; security events were retained for up to 30 days, and installation registrations could be retained while needed for authentication or revocation. Versions 7.2 and 8.0 do not use that gateway.</p>
 
 <h2>Local Storage</h2>
-<p>Your watchlist (ticker symbols) and cached stock prices are stored locally on your device using iOS App Groups (shared UserDefaults). This data is:</p>
+<p>Your watchlists, ticker symbols, portfolio inputs, average cost information, transaction ledger, portfolio history snapshots, target allocations, private investment thesis fields, closed-position status, theme settings, backup metadata, and cached stock prices are stored locally on your device using iOS App Groups and app-container files. Imported CSV or JSON files are processed on device for app data import. Local copies of this data are:</p>
 <ul>
   <li>Stored only on your device</li>
-  <li>Never transmitted to us or any third party</li>
-  <li>Deleted when you uninstall the app</li>
+  <li>Never transmitted to the developer</li>
+  <li>Removed with the app's local container when you uninstall the app; optional iCloud copies may remain in your Apple account</li>
 </ul>
 
+<h2>iCloud Sync and Backups</h2>
+<p>When you enable iCloud for RB Ticker, the app may use Apple's iCloud Key-Value Store and CloudKit Private Database to sync or restore watchlists, portfolio inputs, transaction ledger events, theme settings, and automatic backup snapshots across your own devices. Private CloudKit records are associated with your Apple account and are not public or received by the developer. You can disable iCloud sync separately on each device.</p>
+
+<h2>AI and Shortcuts</h2>
+<p>RB Ticker can export selected watchlist structure as JSON through authenticated Apple App Shortcuts so that you can use it in an AI workflow of your choice. Share counts and average cost are excluded by default and are included only when you explicitly enable that option. AI-generated edit plans are size-limited, processed on device, shown as a preview, and require your explicit confirmation before they modify app data. RB Ticker does not automatically send your portfolio to an AI provider.</p>
+
+<h2>Public Portfolio Sharing</h2>
+<p>If you choose to publish a portfolio, RB Ticker uses Apple CloudKit Public Database to store the public portfolio snapshot so that other app users can follow it by code or from the public portfolio screen. Publishing is optional and can be stopped from the app.</p>
+<p>The public snapshot is designed to include only:</p>
+<ul>
+  <li>Display name entered by you</li>
+  <li>Public portfolio title and memo entered by you</li>
+  <li>Ticker symbols</li>
+  <li>Approximate allocation weights</li>
+  <li>Publish and update timestamps</li>
+</ul>
+<p>Public revision history may store earlier versions of the same public-only snapshot, its public change summary, and symbol prices captured for that public revision. The public snapshot and its revision history do <strong>not</strong> include share counts, average cost, realized or unrealized profit/loss, cash balances, transaction lots, sale history, private thesis fields, imported files, or your full local backup data.</p>
+<p>Users can report or hide public portfolios. Hidden public portfolios are stored locally on your device. When you report a public portfolio, the app may save a CloudKit public report record containing the reported public portfolio ID, selected reason, public title, public display name, report timestamp, and app version. Reports are used for moderation review and do not include your portfolio holdings or private backup data.</p>
+
 <h2>Third-Party Services</h2>
-<p>The app does not integrate with any third-party analytics, advertising, or tracking services.</p>
+<p>The app integrates with public financial data services for stock prices and market information, a public exchange rate service for USD/JPY conversion, Apple iCloud and CloudKit for optional backup, sync, and public portfolio sharing, and Google AdMob / User Messaging Platform for advertising and consent handling. We do not operate these third-party services, and their handling of data is governed by their own policies.</p>
 
 <h2>Children's Privacy</h2>
 <p>This app does not knowingly collect any information from children under the age of 13.</p>
@@ -43,6 +64,6 @@
 <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated revision date.</p>
 
 <h2>Contact</h2>
-<p>If you have questions about this Privacy Policy, please contact us via the App Store listing.</p>
+<p>For app support or questions about this policy, use the <a href="https://github.com/rmuu/rb-ticker-privacy/issues">RB Ticker support page</a>. Support issues are public: do not post passwords, account credentials, private portfolio details, or other sensitive information. Public portfolio publishing can be stopped in the app. Local data can be removed in the app or by uninstalling it; iCloud copies may remain in your Apple account.</p>
 </body>
 </html>
